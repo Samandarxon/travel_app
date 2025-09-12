@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:trevel_app/widgets/button_navbar.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -11,24 +12,42 @@ class OnboardingScreen extends StatefulWidget {
 }
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
+List<OnboardingModel> items = [
+  OnboardingModel("assets/images/Onboarding - 1.png", "Welcome to GlobeGlider", "Discover the World with GlobeGlider. Your passport to unforgettable adventures!"),
+  OnboardingModel("assets/images/Onboarding - 2.png", "Explore Exciting Features", "Plan trips, find the best deals, and create memorable itineraries with ease."),
+  OnboardingModel("assets/images/Onboarding - 3.png", "Tailored Just for You", "Our app customizes travel suggestions based on your interests and preferences."),
+];
+
+int currentIndex = 0;
+PageController _controller = PageController();
+
+
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: PageView.builder(
-        itemCount: 3,
+        itemCount: items.length,
         scrollDirection: Axis.horizontal,
+        controller: _controller,
+        onPageChanged: (value) {
+          setState(() {
+            currentIndex=value;
+          });
+        },
         itemBuilder: (context, index) {
           return  Stack(
           children: [
-            Positioned.fill(child: Image.asset("assets/images/Onboarding - 1.png",fit: BoxFit.cover,)),
+            Positioned.fill(child: Image.asset(items[index].image,fit: BoxFit.cover,)),
             Container(
               decoration: BoxDecoration(
                 gradient:LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors:[
-                  Color(0xff1C41A4).withValues(alpha: 0.4),
-                  Color(0xff001652).withValues(alpha: 0.6),
+                  Color(0xff1C41A4).withValues(alpha: 0.5),
+                  Color(0xff001652).withValues(alpha: 0.5),
                 ] )
               ),
             ),
@@ -55,7 +74,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         ),
                         child:ClipRRect(
                           borderRadius: BorderRadius.circular(25),
-                          child: BackdropFilter(filter: ImageFilter.blur(sigmaX: 10,sigmaY: 10),
+                          child: BackdropFilter(filter: ImageFilter.blur(sigmaX: 4,sigmaY: 4),
                           child: Container(
                             padding: EdgeInsets.all(7),
                             color: Color(0xffFFF7F0).withValues(alpha: 0.2),
@@ -63,9 +82,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
                                 const SizedBox(height: 17,),
-                                Text("Welcome to GlobeGlider",style: TextStyle(fontSize: 24,fontWeight: FontWeight.w800,color: Colors.white),),
+                                Text(items[index].title,style: TextStyle(fontSize: 24,fontWeight: FontWeight.w800,color: Colors.white),),
                                 const SizedBox(height: 24,),
-                                Text("Discover the World with GlobeGlider.\n Your passport to unforgettable\n adventures!",
+                                Text(items[index].decription,
                                 style: TextStyle(fontSize: 14,fontWeight: FontWeight.w500,color: Colors.white,),textAlign: TextAlign.center,)
                               ],
                             ),
@@ -78,7 +97,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           fixedSize: Size(70,70),
                           backgroundColor: Color(0xff163C9F)
                         ),
-                        onPressed: () {},
+                        onPressed: () {
+                          if(currentIndex==items.length-1){
+                            Navigator.push(context,MaterialPageRoute(builder: (context) {
+                              return ButtonNavbar();
+                            },));
+                          }
+                          _controller.nextPage(duration: Duration(milliseconds: 200), curve:Curves.linear);
+                        },
                         icon:Icon(Icons.arrow_forward,color: Colors.white,))
                     ],
                   )
@@ -91,4 +117,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       ),
     );
   }
+}
+
+
+class OnboardingModel{
+  String image;
+  String title;
+  String decription;
+  OnboardingModel(this.image,this.title,this.decription);
 }
