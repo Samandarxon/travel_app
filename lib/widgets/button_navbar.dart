@@ -59,7 +59,7 @@ int index = 2;
             BottomNavigationBarItem(
               icon:  Column(
               children: [
-                SvgPicture.asset("assets/icons/Notification.svg", color: index == 0 ?Color(0xff163C9F):Colors.grey,),
+                SvgPicture.asset("assets/icons/Notification.svg", colorFilter:ColorFilter.mode(index == 0 ?Color(0xff163C9F):Colors.grey, BlendMode.srcIn),),
                 const SizedBox(height:6),
                 if(index==0)
                 Container(

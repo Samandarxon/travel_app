@@ -19,7 +19,7 @@ List<OnboardingModel> items = [
 ];
 
 int currentIndex = 0;
-PageController _controller = PageController();
+final PageController _controller = PageController();
 
 
 

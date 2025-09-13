@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:trevel_app/screens/home_screen.dart';
 
 class DetailsScreen extends StatefulWidget {
-  const DetailsScreen({super.key});
+  final PopularModel onboardingModel;
+  const DetailsScreen({super.key, required this.onboardingModel});
 
   @override
   State<DetailsScreen> createState() => _DetailsScreenState();
@@ -25,7 +27,8 @@ class _DetailsScreenState extends State<DetailsScreen> {
                 height: 400,
                 decoration: BoxDecoration(
                   image: DecorationImage(
-                    image: AssetImage("assets/images/Rectangle 31.png"),
+                    // image: AssetImage("assets/images/Rectangle 31.png"),
+                    image: AssetImage(widget.onboardingModel.imange),
                     fit: BoxFit.cover,
                   ),
                   borderRadius: BorderRadius.only(
@@ -99,7 +102,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            "Sealink Luxury Resort",
+                            widget.onboardingModel.title,
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w600,
@@ -122,7 +125,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        "Florence",
+                        widget.onboardingModel.location,
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w500,

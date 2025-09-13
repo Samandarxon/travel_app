@@ -187,7 +187,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       itemBuilder: (context, index) {
                         return GestureDetector(
                            onTap: () {
-                            Navigator.of( context).push(MaterialPageRoute(builder: (context) => DetailsScreen(),));
+                            Navigator.of( context).push(MaterialPageRoute(builder: (context) => DetailsScreen(onboardingModel: popularItems[index],),));
                           },
                           child: Stack(
                             children: [
@@ -310,7 +310,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       itemBuilder: (context, index) {
                         return GestureDetector(
                           onTap: () {
-                            Navigator.of( context).push(MaterialPageRoute(builder: (context) => DetailsScreen(),));
+                            Navigator.of( context).push(MaterialPageRoute(builder: (context) => DetailsScreen(onboardingModel: popularItems[index],),));
                           },
                           child: Stack(
                             children: [
@@ -402,5 +402,6 @@ class _HomeScreenState extends State<HomeScreen> {
 class PopularModel {
   String imange;
   String title;
+  String location="Venice";
   PopularModel(this.imange, this.title);
 }
